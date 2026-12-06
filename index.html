@@ -3,12 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="color-scheme" content="dark" />
   <title>vanduo-oss home — VD3 UI</title>
   <meta name="description" content="Vanduo is open-source software by vanduo-oss: a Vue 3 design system (VD3 UI: @vanduo-oss/vd3, @vanduo-oss/vd3-charts, @vanduo-oss/vd3-flowchart) and Labs sibling engines for hybrid search and on-device chat (vdl-hybrid-search, vdl-ai-chat via link:)." />
   <link rel="canonical" href="https://vanduo.dev/" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#080c12" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <!-- Open Graph. og:image must be a raster: no major platform renders SVG previews. -->
@@ -116,19 +115,16 @@
   </script>
 
   <!--
-    Apply a stored theme before first paint (avoids flash); no choice → follow the OS.
-
-    The key is this site's prefixed vd3 key (injected at build from
-    `VD3_THEME_PREFERENCE_KEY`): `vanduo-oss-theme-preference`, holding one of
-    "system" | "dark" | "light" (vd3's THEME_MODES). This page dogfoods vd3
-    after hydration, but the pre-paint script stays inline so the prerendered
-    HTML applies the stored preference before Vue boots.
+    Dark-only page: pin data-theme="dark" before first paint (avoids flash) and
+    drop any stored vd3 theme preference so the plugin falls back to its dark
+    default. The key is this site's prefixed vd3 key (injected at build from
+    `VD3_THEME_PREFERENCE_KEY`): `vanduo-oss-theme-preference`.
   -->
   <script>
     try {
-      var t = localStorage.getItem('<!--VD3_THEME_PREFERENCE_KEY-->');
-      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      localStorage.removeItem('<!--VD3_THEME_PREFERENCE_KEY-->');
     } catch (e) {}
+    document.documentElement.setAttribute('data-theme', 'dark');
   </script>
 </head>
 <body>

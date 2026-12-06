@@ -6,68 +6,43 @@ const viewports = [
   { name: "mobile", width: 390, height: 844, maxDiffPixelRatio: 0.14 },
 ] as const;
 
-const themes = ["light", "dark"] as const;
-
 for (const vp of viewports) {
-  for (const theme of themes) {
-    test(`${vp.name} ${theme} default`, async ({ page }) => {
-      await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.addInitScript(
-        ({ key, t }) => {
-          localStorage.setItem(key, t);
-        },
-        { key: VD3_THEME_PREFERENCE_KEY, t: theme },
-      );
-      await page.goto("/", { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
-      await expect(page).toHaveScreenshot(`${vp.name}-${theme}-default.png`, {
-        // Static HTML vs SSG hydration and Linux CI (FreeType/SwiftShader +
-        // Liberation fonts) vs macOS-captured baselines shift mobile deck
-        // wrapping/antialiasing up to ~12% on 390px; desktop stays under 4%.
-        maxDiffPixelRatio: vp.maxDiffPixelRatio,
-        animations: "disabled",
-      });
+  test(`${vp.name} dark default`, async ({ page }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    // Reduced motion pins the morph-fade background on the first surface
+    // (noise) so the screenshot is deterministic.
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot(`${vp.name}-dark-default.png`, {
+      // Static HTML vs SSG hydration and Linux CI (FreeType/SwiftShader +
+      // Liberation fonts) vs macOS-captured baselines shift mobile deck
+      // wrapping/antialiasing up to ~12% on 390px; desktop stays under 4%.
+      maxDiffPixelRatio: vp.maxDiffPixelRatio,
+      animations: "disabled",
     });
+  });
 
-    test(`${vp.name} ${theme} after-toggle`, async ({ page }) => {
-      await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.addInitScript(
-        ({ key, t }) => {
-          localStorage.setItem(key, t);
-        },
-        { key: VD3_THEME_PREFERENCE_KEY, t: theme },
-      );
-      await page.goto("/", { waitUntil: "networkidle" });
-      await page.locator(".vd-theme-switcher-toggle").click();
-      await page.evaluate(() => document.fonts.ready);
-      await expect(page).toHaveScreenshot(
-        `${vp.name}-${theme}-after-toggle.png`,
-        {
-          maxDiffPixelRatio: vp.maxDiffPixelRatio,
-          animations: "disabled",
-        },
-      );
-    });
-  }
+  test(`${vp.name} stays dark despite stored light preference`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: vp.width, height: vp.height });
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await page.addInitScript((key) => {
+      localStorage.setItem(key, "light");
+    }, VD3_THEME_PREFERENCE_KEY);
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator(".vd-theme-switcher-toggle")).toHaveCount(0);
+  });
 }
 
-for (const vp of viewports) {
-  for (const colorScheme of themes) {
-    test(`${vp.name} system ${colorScheme} os`, async ({ page }) => {
-      await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.emulateMedia({ colorScheme });
-      await page.addInitScript((key) => {
-        localStorage.setItem(key, "system");
-      }, VD3_THEME_PREFERENCE_KEY);
-      await page.goto("/", { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
-      await expect(page).toHaveScreenshot(
-        `${vp.name}-${colorScheme}-default.png`,
-        {
-          maxDiffPixelRatio: vp.maxDiffPixelRatio,
-          animations: "disabled",
-        },
-      );
-    });
-  }
-}
+test("background morph-fade cycles surfaces", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const shell = page.locator(".pv-shell");
+  await expect(shell).toHaveAttribute("data-surface", "noise");
+  await expect(shell).not.toHaveAttribute("data-surface", "noise", {
+    timeout: 8000,
+  });
+});

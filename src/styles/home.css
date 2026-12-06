@@ -10,9 +10,9 @@
 :root {
   --bg: var(--vd-bg-primary);
   --fg: var(--vd-color-gray-900);
-  --muted: var(--vd-oc-gray-8);
+  --muted: var(--vd-fib-gray-8);
   --rule: var(--vd-fib-slate-1);
-  --accent: var(--vd-oc-teal-8);
+  --accent: var(--vd-fib-teal-8);
 
   color-scheme: light;
 }
@@ -20,9 +20,9 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #080c12;
-    --fg: var(--vd-oc-gray-1);
+    --fg: var(--vd-fib-gray-1);
     --muted: #9eb3c2;
-    --rule: var(--vd-oc-gray-9);
+    --rule: var(--vd-fib-gray-9);
     --accent: #56d4ca;
 
     color-scheme: dark;
@@ -31,9 +31,9 @@
 
 :root[data-theme="dark"] {
   --bg: #080c12;
-  --fg: var(--vd-oc-gray-1);
+  --fg: var(--vd-fib-gray-1);
   --muted: #9eb3c2;
-  --rule: var(--vd-oc-gray-9);
+  --rule: var(--vd-fib-gray-9);
   --accent: #56d4ca;
 
   color-scheme: dark;
@@ -42,9 +42,9 @@
 :root[data-theme="light"] {
   --bg: var(--vd-bg-primary);
   --fg: var(--vd-color-gray-900);
-  --muted: var(--vd-oc-gray-8);
+  --muted: var(--vd-fib-gray-8);
   --rule: var(--vd-fib-slate-1);
-  --accent: var(--vd-oc-teal-8);
+  --accent: var(--vd-fib-teal-8);
 
   color-scheme: light;
 }
@@ -81,59 +81,6 @@ body {
     color 0.25s ease;
 }
 
-/* Site liquid atmosphere: skip static body washes so WebGL can read cleanly. */
-body:has(.home-atmosphere-active) {
-  background-color: var(--bg);
-  background-image: none;
-}
-
-.home-atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s ease;
-
-  --vd-liquid-intensity: 1.35;
-  --vd-liquid-speed: 0.07;
-  --vd-liquid-grain: 0.05;
-  --vd-liquid-distort: 0.48;
-  --vd-liquid-primary-weight: 0.85;
-  --vd-liquid-neutral-weight: 1.15;
-}
-
-.home-atmosphere-active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.home-atmosphere-canvas {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-}
-
-/* Theme cycle as a vd3 glass FAB. */
-.vd-theme-switcher-toggle.vd-fab {
-  width: var(--vd-fab-size-sm);
-  height: var(--vd-fab-size-sm);
-  border: 1px solid var(--vd-glass-border-light);
-  border-radius: 50%;
-  background: var(--vd-glass-bg-light);
-  color: var(--vd-text-primary);
-  box-shadow: var(--vd-glass-shadow);
-  backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
-}
-
-.vd-theme-switcher-toggle.vd-fab:hover {
-  background: var(--vd-glass-bg-light);
-  color: var(--accent);
-  border-color: var(--vd-glass-border-light);
-  box-shadow: var(--vd-glass-float-shadow, var(--vd-glass-shadow));
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -151,10 +98,10 @@ body:has(.home-atmosphere-active) {
   --pv-fg: var(--fg);
   --pv-muted: var(--muted);
   --pv-accent: var(--accent);
-  --pv-accent-soft: color-mix(in oklab, var(--vd-oc-teal-6) 18%, transparent);
-  --pv-border: color-mix(in oklab, var(--vd-oc-gray-5) 35%, transparent);
+  --pv-accent-soft: color-mix(in oklab, var(--vd-fib-teal-6) 18%, transparent);
+  --pv-border: color-mix(in oklab, var(--vd-fib-gray-5) 35%, transparent);
   --pv-surface: color-mix(in oklab, var(--vd-bg-primary) 78%, transparent);
-  --pv-grid-line: color-mix(in oklab, var(--vd-oc-teal-7) 10%, transparent);
+  --pv-grid-line: color-mix(in oklab, var(--vd-fib-teal-7) 10%, transparent);
 
   position: relative;
   min-block-size: 100dvh;
@@ -169,18 +116,18 @@ body:has(.home-atmosphere-active) {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pv-shell {
-    --pv-accent-soft: rgb(86 212 202 / 14%);
+    --pv-accent-soft: color-mix(in oklab, var(--pv-accent) 16%, transparent);
     --pv-border: rgb(139 207 203 / 22%);
     --pv-surface: rgb(12 18 27 / 72%);
-    --pv-grid-line: rgb(86 212 202 / 7%);
+    --pv-grid-line: color-mix(in oklab, var(--pv-accent) 8%, transparent);
   }
 }
 
 :root[data-theme="dark"] .pv-shell {
-  --pv-accent-soft: rgb(86 212 202 / 14%);
+  --pv-accent-soft: color-mix(in oklab, var(--pv-accent) 16%, transparent);
   --pv-border: rgb(139 207 203 / 22%);
   --pv-surface: rgb(12 18 27 / 72%);
-  --pv-grid-line: rgb(86 212 202 / 7%);
+  --pv-grid-line: color-mix(in oklab, var(--pv-accent) 8%, transparent);
 }
 
 .pv-shell :where(h1, h2, p) {
@@ -241,6 +188,93 @@ body:has(.home-atmosphere-active) {
   display: block;
 }
 
+/* Morph-fade background: every sequence surface stacked, cross-faded. */
+.pv-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pv-bg-surface {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.pv-bg-surface.pv-bg-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-bg-surface {
+    transition: none;
+  }
+}
+
+/* Per-surface accent adaptation: each vd3 surface brings its own palette, so
+   the accent color and logo tint follow the active surface. */
+.pv-shell[data-surface="noise"] {
+  --pv-accent: #3f8cff;
+  --pv-logo-hue: 50deg;
+  --pv-title: #7fb2ff;
+  --pv-title-glow: 0 0 26px rgb(63 140 255 / 45%);
+}
+
+.pv-shell[data-surface="grid"] {
+  --pv-accent: #2dd4bf;
+  --pv-logo-hue: 8deg;
+}
+
+.pv-shell[data-surface="phi-radial"] {
+  --pv-accent: #60a5fa;
+  --pv-logo-hue: 45deg;
+}
+
+.pv-shell[data-surface="spiral"] {
+  --pv-accent: #fbbf24;
+  --pv-logo-hue: -130deg;
+}
+
+.pv-shell[data-surface="stripe"] {
+  --pv-accent: #fb923c;
+  --pv-logo-hue: -150deg;
+}
+
+.pv-shell[data-surface="vortex"] {
+  --pv-accent: #7dd3fc;
+  --pv-logo-hue: 25deg;
+}
+
+/* Slow color morph on content to match the 1.4s surface cross-fade. */
+.pv-shell[data-surface]
+  :where(
+    .pv-split-title,
+    .pv-split-copy,
+    .pv-cta-primary,
+    .pv-cta-secondary,
+    .pv-console-label,
+    .pv-spec-tag,
+    .pv-swatch,
+    .pv-swatch-name,
+    .pv-lineup-chip
+  ) {
+  transition:
+    color 1.4s ease,
+    background-color 1.4s ease,
+    border-color 1.4s ease,
+    box-shadow 1.4s ease,
+    text-shadow 1.4s ease,
+    transform 0.18s ease;
+}
+
+.pv-shell[data-surface] :where(:not(pre) > code) {
+  transition:
+    color 1.4s ease,
+    background-color 1.4s ease;
+}
+
 /* Horizon Lines & Split Grid */
 .pv-horizon-lines {
   position: fixed;
@@ -286,6 +320,13 @@ body:has(.home-atmosphere-active) {
   );
 }
 
+/* Logo mark tint follows the active surface palette (hue-rotate from the
+   mint base of the dark lockup SVG; achromatic text is unaffected). */
+.pv-split-lockup img {
+  filter: hue-rotate(var(--pv-logo-hue, 0deg));
+  transition: filter 1.4s ease;
+}
+
 .pv-split-title {
   font-family: Michroma, sans-serif;
   font-size: clamp(1.05rem, 0.75rem + 1.5vw, 1.65rem);
@@ -293,6 +334,8 @@ body:has(.home-atmosphere-active) {
   line-height: 1.4;
   letter-spacing: 0.04em;
   text-wrap: balance;
+  color: var(--pv-title, var(--pv-fg));
+  text-shadow: var(--pv-title-glow, none);
 }
 
 .pv-split-copy {

@@ -14,7 +14,7 @@ export const createApp = ViteSSG(
   ({ app }) => {
     app.use(VanduoVue, {
       storagePrefix: VD3_STORAGE_PREFIX,
-      themeDefaults: { THEME: "system", FONT: "system" },
+      themeDefaults: { THEME: "dark", FONT: "system" },
     });
   },
 );

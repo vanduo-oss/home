@@ -1,14 +1,39 @@
 <script setup lang="ts">
-import { VdCard, VdThemeSwitcher } from "@vanduo-oss/vd3";
+import { onBeforeUnmount, onMounted, ref } from "vue";
+import { VdCard } from "@vanduo-oss/vd3";
 import CopyCommandPill from "@/components/CopyCommandPill.vue";
-import HomeAtmosphere from "@/components/HomeAtmosphere.vue";
 import VanduoCornerBadge from "@/components/VanduoCornerBadge.vue";
 import Vd3Wordmark from "@/components/Vd3Wordmark.vue";
 
+/** Morph-fade background sequence (vd3 decorative surfaces). */
+const SURFACES = [
+  "noise",
+  "grid",
+  "phi-radial",
+  "spiral",
+  "stripe",
+  "vortex",
+] as const;
+
+const activeSurface = ref<(typeof SURFACES)[number]>("noise");
+let cycleTimer: number | undefined;
+
+onMounted(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cycleTimer = window.setInterval(() => {
+    const i = SURFACES.indexOf(activeSurface.value);
+    activeSurface.value = SURFACES[(i + 1) % SURFACES.length];
+  }, 4000);
+});
+
+onBeforeUnmount(() => {
+  if (cycleTimer !== undefined) window.clearInterval(cycleTimer);
+});
+
 const swatches = [
-  { name: "--vd-oc-teal-4", varName: "var(--vd-oc-teal-4)" },
-  { name: "--vd-oc-cyan-4", varName: "var(--vd-oc-cyan-4)" },
-  { name: "--vd-oc-blue-4", varName: "var(--vd-oc-blue-4)" },
+  { name: "--vd-fib-teal-4", varName: "var(--vd-fib-teal-4)" },
+  { name: "--vd-fib-cyan-4", varName: "var(--vd-fib-cyan-4)" },
+  { name: "--vd-fib-blue-4", varName: "var(--vd-fib-blue-4)" },
   { name: "--vd-bg-primary", varName: "var(--vd-bg-primary)" },
 ] as const;
 
@@ -26,21 +51,24 @@ const ecosystem = [
 </script>
 
 <template>
-  <div class="pv-shell pv-shell-split">
-    <HomeAtmosphere :active="true" palette="vd3-teal" />
+  <div class="pv-shell pv-shell-split" :data-surface="activeSurface">
+    <div class="pv-bg-layer" aria-hidden="true">
+      <div
+        v-for="s in SURFACES"
+        :key="s"
+        class="pv-bg-surface"
+        :class="[`vd-surface-${s}`, { 'pv-bg-active': s === activeSurface }]"
+      ></div>
+    </div>
     <div class="pv-horizon-lines" aria-hidden="true"></div>
-
-    <VdThemeSwitcher
-      class="vd-fab vd-fab-glass vd-fab-sm vd-fab-top-right"
-      :menu="false"
-    />
 
     <main class="pv-split-grid">
       <section class="pv-split-left" aria-labelledby="split-heading">
         <Vd3Wordmark :width="300" :height="115" class="pv-split-lockup" />
 
         <h1 id="split-heading" class="pv-split-title">
-          <span class="sr-only">VD3 UI — </span>vue 3 design system
+          <span class="sr-only">VD3 UI — </span>vue 3 design system and
+          component library
         </h1>
 
         <p class="pv-split-copy">

@@ -146,7 +146,8 @@ onBeforeUnmount(() => {
         <a href="https://github.com/vanduo-oss" rel="noopener"
           >github.com/vanduo-oss</a
         >. Its flagship line is <strong>VD3 UI</strong>, a typed Vue&nbsp;3
-        design system with CSS tokens, charts, and flowchart tooling.
+        design system and component library with CSS tokens, charts, and
+        flowchart tooling.
       </p>
       <div class="pv-corner-popover-meta">
         <span>MIT licensed</span>
