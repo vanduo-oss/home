@@ -170,6 +170,10 @@ const ecosystem = [
 
 <style scoped>
 .pv-sunset-banner {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 2;
   background: var(--vd-bg-secondary, #f5f5f5);
   border-bottom: 1px solid var(--vd-border-color, #ddd);
   padding: 0.5rem 1rem;
