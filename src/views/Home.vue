@@ -64,9 +64,16 @@ const ecosystem = [
 
     <div class="pv-sunset-banner" role="status">
       <p>
-        🌅 <strong>vd3 is in its final maintenance period and will be archived on 31 January 2027.</strong>
-        vanduo-oss cannot continue maintaining it due to lack of time resources — no new features, critical fixes only.
-        Takeover inquiries: see the <a href="https://github.com/vanduo-oss/vd3/issues/44">pinned issue on GitHub</a>.
+        🌅
+        <strong
+          >vd3 is in its final maintenance period and will be archived on 31
+          January 2027.</strong
+        >
+        vanduo-oss cannot continue maintaining it due to lack of time resources
+        — no new features, critical fixes only. Takeover inquiries: see the
+        <a href="https://github.com/vanduo-oss/vd3/issues/44"
+          >pinned issue on GitHub</a
+        >.
       </p>
     </div>
 
