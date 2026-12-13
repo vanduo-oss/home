@@ -62,6 +62,14 @@ const ecosystem = [
     </div>
     <div class="pv-horizon-lines" aria-hidden="true"></div>
 
+    <div class="pv-sunset-banner" role="status">
+      <p>
+        🌅 <strong>vd3 is in its final maintenance period and will be archived on 31 January 2027.</strong>
+        vanduo-oss cannot continue maintaining it due to lack of time resources — no new features, critical fixes only.
+        Takeover inquiries: see the <a href="https://github.com/vanduo-oss/vd3/issues/44">pinned issue on GitHub</a>.
+      </p>
+    </div>
+
     <main class="pv-split-grid">
       <section class="pv-split-left" aria-labelledby="split-heading">
         <Vd3Wordmark :width="300" :height="115" class="pv-split-lockup" />
@@ -152,3 +160,20 @@ const ecosystem = [
     <VanduoCornerBadge corner="bottom-right" variant="pill" />
   </div>
 </template>
+
+<style scoped>
+.pv-sunset-banner {
+  background: var(--vd-bg-secondary, #f5f5f5);
+  border-bottom: 1px solid var(--vd-border-color, #ddd);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.pv-sunset-banner p {
+  margin: 0;
+}
+.pv-sunset-banner a {
+  text-decoration: underline;
+}
+</style>
